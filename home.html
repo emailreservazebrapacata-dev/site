@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zebra Pacata - Centro de Estudos, explicações e apoio escolar.">
+    <meta name="robots" content="index, follow">
+    <title>Zebra Pacata - Centro de Estudos</title>
+    <link rel="icon" type="image/x-icon" href="imagens/logozebra.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="mission.html">Nossa Missão</a></li>
+            <div class="logo">
+                <li><img src="imagens/logozebra.png" alt="Logotipo"></li>
+            </div>
+            <li><a href="recrute.html">Recrutamento</a></li>
+            <li><a class="active" href="contact.html">Contacto</a></li>
+        </ul>
+    </nav> <!--navbar-->
+
+    <section class="contact-section">
+        <div class="contact-container">
+
+            <div class="contact-title">
+                <span class="material-icons" id="people">people</span>
+                CONTACTOS
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>INFORMAÇÃO</h3>
+                    <p class="info-item">
+                        <span class="material-icons">mail</span> zebrapacata@gmail.com
+                    </p>
+                    <p class="info-item">
+                        <span class="material-icons">phone</span> +351 932282454
+                    </p>
+                    <p class="info-text">
+                        As nossas instalações encontram-se em Loures.<br>
+                        Visite-nos ou entre em contacto connosco!
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3107.687676430003!2d-9.160520323371676!3d38.83961307173657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd192ce322917779%3A0x49073eb53e8b1139!2sZebra%20Pacata%20Lda.!5e0!3m2!1spt-PT!2spt!4v1764899569189!5m2!1spt-PT!2spt"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="true" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </p>
+                </div>
+
+                <!-- Form -->
+                <div class="contact-form">
+                    <h3>ESCREVA-NOS</h3>
+                    <form id="contactForm">
+                        <input type="text" id="nome" name="nome" placeholder="Nome" required wfd-id="id0">
+                        <input type="email" id="email" name="email" placeholder="O Seu Email" required wfd-id="id1">
+                        <input type="text" id="topico" name="assunto" placeholder="Tópico" required wfd-id="id2">
+                        <textarea id="mensagem" name="mensagem" placeholder="Escreva a sua mensagem" rows="5"
+                            minlength="10" required></textarea>
+                        <button type="submit" id="enviarBtn">ENVIAR MENSAGEM</button>
+                    </form>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+
+                            emailjs.init("gZfsxNpF3I47WOqkT");
+
+                            document.getElementById("contactForm")
+                                .addEventListener("submit", function (event) {
+                                    event.preventDefault();
+
+                                    if (this.mensagem.value.length < 10) {
+                                        alert("Mensagem deve ter pelo menos 10 caracteres.");
+                                        return;
+                                    }
+
+                                    emailjs.sendForm("service_7266068", "template_11cs1pn", this)
+                                        .then(function () {
+                                            document.getElementById("contactForm").reset();
+                                            alert("Enviado com sucesso!");
+                                        }, function (error) {
+                                            alert("Erro ao enviar.");
+                                            console.log(error);
+                                        });
+                                });
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-wave"></div>
+
+        <div class="footer-content">
+            <!-- Logo circular da zebra -->
+            <div class="footer-logo">
+                <img src="imagens/logozebra.png" alt="Zebra Pacata">
+            </div>
+
+            <!-- Horários -->
+            <div class="footer-schedule">
+                <h4>HORÁRIO:</h4>
+                <p>Segunda a sexta <span>Das 09:00 às 19:00</span></p>
+                <p>Interrupção de almoço <span>Das 12:00 às 14:30</span><p>
+                <p>Fim de semana e feriados <span>Encerrado</span></p>
+            </div>
+
+            <!-- Redes sociais -->
+            <div class="footer-social">
+                <a href="https://www.facebook.com/people/Centro-de-Apoio-Pedag%C3%B3gico-Zebra-Pacata/100094758005403/"
+                    aria-label="Facebook" ;><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/centropedagogicozebrapacata/" aria-label="Instagram"><i
+                        class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="material-icons">copyright</span>Direitos Reservados a Zebra Pacata LDA
+        </div>
+    </footer>
+</body>
